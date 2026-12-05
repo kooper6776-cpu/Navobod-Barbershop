@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navobod Barber — Премиальный барбершоп</title>
+<meta name="description" content="Мужские стрижки, уход за бородой и лицом. Премиальный сервис, атмосфера и стиль. Запись онлайн в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+/* ================= ПЕРЕМЕННЫЕ ================= */
+:root {
+  --bg: #050505;
+  --surface: rgba(20, 20, 20, 0.6);
+  --surface-solid: #121212;
+  --text: #ffffff;
+  --text-muted: #a0a0a0;
+  --accent: #d4af37;
+  --accent-glow: rgba(212, 175, 55, 0.4);
+  --line: rgba(255, 255, 255, 0.08);
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-body: 'Manrope', -apple-system, sans-serif;
+  --radius: 16px;
+  --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.05), transparent 40%);
+  background-attachment: fixed;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; letter-spacing: 0.02em; }
+a { color: inherit; text-decoration: none; }
+img.emoji { height: 1.2em; width: 1.2em; margin: 0 .05em 0 .1em; vertical-align: -0.15em; display: inline-block; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ================= КАСТОМНЫЙ КУРСОР ================= */
+.cursor-glow {
+  position: fixed; top: 0; left: 0; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 60%);
+  border-radius: 50%; pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s;
+  mix-blend-mode: screen;
+}
+
+/* ================= АНИМАЦИИ ================= */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s var(--transition); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* ================= ШАПКА ================= */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(5, 5, 5, 0.4);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  transition: all var(--transition);
+}
+header.scrolled { background: rgba(5, 5, 5, 0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.logo {
+  font-family: var(--font-display); font-size: 36px; color: var(--accent);
+  letter-spacing: 0.1em; display: flex; align-items: center; gap: 8px;
+  text-shadow: 0 0 20px rgba(212,175,55,0.4);
+}
+.logo span { color: var(--text); }
+.nav-links { display: flex; gap: 40px; }
+.nav-links a {
+  font-size: 14px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text-muted);
+  transition: color var(--transition); position: relative; overflow: hidden;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
+  background: var(--accent); transition: width var(--transition);
+}
+.nav-links a:hover::after { width: 100%; }
+.header-right { display: flex; align-items: center; gap: 20px; }
+.lang-switcher { display: flex; gap: 4px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 100px; padding: 4px; }
+.lang-btn {
+  background: none; border: none; cursor: pointer; padding: 8px 16px;
+  border-radius: 100px; font-size: 14px; font-weight: 700; color: var(--text-muted);
+  transition: all var(--transition);
+}
+.lang-btn.active { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(212,175,55,0.4); }
+.header-phone {
+  font-weight: 800; color: var(--accent); font-size: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ================= ГЛАВНЫЙ ЭКРАН ================= */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: 100px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px; z-index: 0;
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+.hero .wrap { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px;
+  background: rgba(212, 175, 55, 0.1); border: 1px solid var(--accent);
+  border-radius: 100px; font-size: 13px; font-weight: 800;
+  color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em;
+  margin-bottom: 32px; animation: fadeUp 0.8s ease-out both;
+  box-shadow: 0 0 30px rgba(212,175,55,0.2);
+}
+.hero h1 {
+  font-size: clamp(64px, 10vw, 130px); margin-bottom: 24px;
+  animation: fadeUp 0.8s ease-out 0.2s both; text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.hero h1 .accent { 
+  color: transparent; 
+  background: linear-gradient(90deg, #d4af37, #f3e5ab, #d4af37);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  animation: gradientShift 3s linear infinite;
+}
+.hero p {
+  font-size: 20px; color: var(--text-muted); max-width: 600px;
+  margin-bottom: 48px; animation: fadeUp 0.8s ease-out 0.4s both;
+}
+.hero-actions { display: flex; gap: 20px; flex-wrap: wrap; animation: fadeUp 0.8s ease-out 0.6s both; }
+
+/* ================= КНОПКИ ================= */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 20px 40px; border: none; border-radius: 12px; cursor: pointer;
+  font: 800 16px var(--font-body); text-transform: uppercase; letter-spacing: 0.1em;
+  transition: all var(--transition); position: relative; overflow: hidden;
+}
+.btn-primary {
+  background: var(--accent); color: #000;
+  animation: pulseGlow 2s infinite;
+}
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.4);
+}
+.btn-secondary {
+  background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: rgba(212,175,55,0.1); }
+
+/* ================= СЕКЦИИ ================= */
+section { padding: 120px 0; position: relative; }
+.section-head { margin-bottom: 64px; text-align: center; }
+.section-tag {
+  display: inline-block; font-size: 14px; font-weight: 800;
+  color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 16px;
+}
+.section-head h2 { font-size: clamp(48px, 6vw, 80px); }
+.section-head h2 span { color: var(--text-muted); }
+
+/* ================= УСЛУГИ ================= */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+.service-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 40px; transition: all var(--transition); position: relative; overflow: hidden;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: scaleX(0); transition: transform var(--transition);
+}
+.service-card:hover {
+  background: rgba(30, 30, 30, 0.8); border-color: rgba(212, 175, 55, 0.5);
+  transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 40px rgba(212,175,55,0.1);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.service-head h3 { font-size: 32px; }
+.service-price { font-family: var(--font-display); font-size: 32px; color: var(--accent); white-space: nowrap; text-shadow: 0 0 10px rgba(212,175,55,0.3); }
+.service-card p { color: var(--text-muted); font-size: 16px; }
+
+/* ================= ЗАПИСЬ ================= */
+.booking-section { background: rgba(10, 10, 10, 0.8); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.booking-form { 
+  max-width: 640px; margin: 0 auto; background: rgba(20, 20, 20, 0.6); padding: 48px; 
+  border-radius: 24px; border: 1px solid var(--line); backdrop-filter: blur(20px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+.form-group { margin-bottom: 28px; }
+.form-group label {
+  display: block; font-size: 14px; font-weight: 800; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;
+}
+.form-group input {
+  width: 100%; padding: 20px 24px; background: rgba(0,0,0,0.5); border: 1px solid var(--line);
+  border-radius: 12px; color: var(--text); font: 16px var(--font-body); transition: all var(--transition);
+}
+.form-group input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15); background: rgba(0,0,0,0.8); }
+.error-msg { color: #ff4757; font-size: 14px; font-weight: 700; min-height: 20px; margin-bottom: 16px; }
+.form-note { font-size: 14px; color: var(--text-muted); margin-top: 20px; text-align: center; }
+
+/* ================= ПОДВАЛ ================= */
+footer { padding: 80px 0 40px; border-top: 1px solid var(--line); background: #000; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand .logo { margin-bottom: 24px; }
+.footer-brand p { color: var(--text-muted); max-width: 300px; font-size: 15px; }
+.footer-col h4 { font-family: var(--font-body); font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; }
+.footer-col a { display: block; color: var(--text-muted); padding: 8px 0; transition: all var(--transition); }
+.footer-col a:hover { color: var(--accent); transform: translateX(5px); }
+.footer-bottom { border-top: 1px solid var(--line); padding-top: 32px; display: flex; justify-content: space-between; color: var(--text-muted); font-size: 14px; }
+
+/* ================= АДАПТИВ ================= */
+@media (max-width: 900px) {
+  .nav-links, .header-phone { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero h1 { font-size: 72px; }
+  .booking-form { padding: 32px 24px; }
+  .hero-actions .btn { width: 100%; }
+  .cursor-glow { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header id="header">
+  <div class="wrap header-inner">
+    <a href="#home" class="logo">NAVOBOD<span>BARBER</span></a>
+    <nav class="nav-links">
+      <a href="#services" data-ru="Услуги" data-tj="Хизматҳо">Услуги</a>
+      <a href="#barbers" data-ru="Барберы" data-tj="Барберҳо">Барберы</a>
+      <a href="#booking" data-ru="Запись" data-tj="Сабти ном">Запись</a>
+      <a href="#contact" data-ru="Контакты" data-tj="Тамос">Контакты</a>
+    </nav>
+    <div class="header-right">
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('ru', this)">🇷🇺 RU</button>
+        <button class="lang-btn" onclick="setLang('tj', this)">🇹🇯 TJ</button>
+      </div>
+      <a href="tel:+992904100412" class="header-phone">📞 +992 90 410 04 12</a>
+    </div>
+  </div>
+</header>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-badge"><img class="emoji" src="https://em-content.zobj.net/source/apple/354/barber-pole_1f488.png" alt="✂️"> <span data-ru="Премиальный барбершоп" data-tj="Барбершопи мумтоз">Премиальный барбершоп</span></div>
+    <h1 data-ru="Стиль,<br><span class='accent'>который</span><br>говорит за тебя" data-tj="Услуби,<br><span class='accent'>ки</span><br>аз ту мегӯяд">Стиль,<br><span class="accent">который</span><br>говорит за тебя</h1>
+    <p data-ru="Мужские стрижки, уход за бородой и лицом. Премиальные инструменты, безупречный сервис и атмосфера, в которую хочется возвращаться." data-tj="Мӯйсароишӣ мардона, нигоҳубини риш ва рӯй. Асбобҳои мумтоз, хизматрасонии беайб ва муҳите, ки ба он баргаштан мехоҳед.">Мужские стрижки, уход за бородой и лицом. Премиальные инструменты, безупречный сервис и атмосфера, в которую хочется возвращаться.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn btn-primary" data-ru="Записаться онлайн" data-tj="Сабти ном онлайн">Записаться онлайн</a>
+      <a href="#services" class="btn btn-secondary" data-ru="Наши услуги" data-tj="Хизматҳои мо">Наши услуги</a>
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag" data-ru="Прайс-лист" data-tj="Номгӯи нархҳо">Прайс-лист</div>
+      <h2 data-ru="Наши <span>услуги</span>" data-tj="Хизматҳои <span>мо</span>">Наши <span>услуги</span></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-head"><h3 data-ru="Стрижка" data-tj="Мӯйсароишӣ">Стрижка</h3><div class="service-price">40 сом.</div></div>
+        <p data-ru="Классическая или современная мужская стрижка с учётом формы лица и стиля." data-tj="Мӯйсароиши классикӣ ё муосир бо назардошти шакли рӯй ва услуб.">Классическая или современная мужская стрижка с учётом формы лица и стиля.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-head"><h3 data-ru="Детская стрижка" data-tj="Мӯйсароиши кӯдакона">Детская стрижка</h3><div class="service-price">30 сом.</div></div>
+        <p data-ru="Аккуратный подход к маленьким клиентам. Быстро, спокойно и без слёз." data-tj="Муносибати эҳтиёткорона ба мизоҷони хурдсол. Зуд, ором ва бе гиря.">Аккуратный подход к маленьким клиентам. Быстро, спокойно и без слёз.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-head"><h3 data-ru="Стрижка бороды" data-tj="Мӯйсароиши риш">Стрижка бороды</h3><div class="service-price">25 сом.</div></div>
+        <p data-ru="Коррекция формы, чёткие контуры и уход за бородой профессиональными средствами." data-tj="Ислоҳи шакл, контурҳои дақиқ ва нигоҳубини риш бо воситаҳои касбӣ.">Коррекция формы, чёткие контуры и уход за бородой профессиональными средствами.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-head"><h3 data-ru="Укладка волос" data-tj="Тарҳи мӯй">Укладка волос</h3><div class="service-price">40 сом.</div></div>
+        <p data-ru="Создаём стиль, который держится весь день и подчёркивает ваш образ." data-tj="Услуберо месозем, ки тамоми рӯз нигоҳ медорад ва тасвири шуморо таъкид мекунад.">Создаём стиль, который держится весь день и подчёркивает ваш образ.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-head"><h3 data-ru="Свадебная причёска" data-tj="Тарҳи арӯсӣ">Свадебная причёска</h3><div class="service-price">300 сом.</div></div>
+        <p data-ru="Особый день требует особого подхода. Идеальная укладка для важного события." data-tj="Рӯзи махсус муносибати махсусро талаб мекунад. Тарҳи беайб барои рӯйдоди муҳим.">Особый день требует особого подхода. Идеальная укладка для важного события.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-head"><h3 data-ru="Чистка лица" data-tj="Тозакунии рӯй">Чистка лица</h3><div class="service-price">60 сом.</div></div>
+        <p data-ru="Глубокое очищение кожи, которое возвращает свежесть и здоровый вид." data-tj="Тозакунии амиқи пӯст, ки тозагӣ ва намуди солимро бармегардонад.">Глубокое очищение кожи, которое возвращает свежесть и здоровый вид.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- БАРБЕРЫ -->
+<section id="barbers" style="background: rgba(10, 10, 10, 0.4); border-top: 1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag" data-ru="Команда" data-tj="Даста">Команда</div>
+      <h2 data-ru="Наши <span>барберы</span>" data-tj="Барберҳои <span>мо</span>">Наши <span>барберы</span></h2>
+    </div>
+    <div class="services-grid">
+      
+      <!-- Худойназар -->
+      <div class="service-card reveal" style="padding: 0; overflow: hidden; text-align: center;">
+        <!-- ЗАМЕНА: Фото мастера за работой -->
+        <div style="height: 250px; background: url('master.jpg') center/cover;"></div>
+        <div style="padding: 24px;">
+          <h3 style="font-size: 28px; margin-bottom: 8px;" data-ru="Худойназар" data-tj="Худойназар">Худойназар</h3>
+          <div class="service-price" style="font-size: 20px; margin-bottom: 12px;" data-ru="Опыт: 16 лет" data-tj="Таҷриба: 16 сол">Опыт: 16 лет</div>
+          <p data-ru="Мастер классических стрижек и сложных бород. Найдёт подход к любому клиенту." data-tj="Устои мӯйсароиши классикӣ ва ришҳои мураккаб. Ба ҳар мизоҷ муносибати худро меёбад.">Мастер классических стрижек и сложных бород. Найдёт подход к любому клиенту.</p>
+          <a href="#booking" class="btn btn-secondary" style="margin-top: 16px; width: 100%;" data-ru="Записаться" data-tj="Сабти ном">Записаться</a>
+        </div>
+      </div>
+
+      <!-- Билол -->
+      <div class="service-card reveal" style="padding: 0; overflow: hidden; text-align: center;">
+        <!-- ЗАМЕНА: Фото с логотипом -->
+        <div style="height: 250px; background: url('logo.jpg') center/cover;"></div>
+        <div style="padding: 24px;">
+          <h3 style="font-size: 28px; margin-bottom: 8px;" data-ru="Билол" data-tj="Билол">Билол</h3>
+          <div class="service-price" style="font-size: 20px; margin-bottom: 12px;" data-ru="Опыт: 4 года" data-tj="Таҷриба: 4 сол">Опыт: 4 года</div>
+          <p data-ru="Специалист по современным трендам и укладке. Сделает стиль, который держится весь день." data-tj="Мутахассиси тамоюлҳои муосир ва тарҳрезӣ. Услуберо месозад, ки тамоми рӯз нигоҳ медорад.">Специалист по современным трендам и укладке. Сделает стиль, который держится весь день.</p>
+          <a href="#booking" class="btn btn-secondary" style="margin-top: 16px; width: 100%;" data-ru="Записаться" data-tj="Сабти ном">Записаться</a>
+        </div>
+      </div>
+
+      <!-- Шохруз -->
+      <div class="service-card reveal" style="padding: 0; overflow: hidden; text-align: center;">
+        <div style="height: 250px; background: url('logo.jpg') center/cover;"></div>
+        <div style="padding: 24px;">
+          <h3 style="font-size: 28px; margin-bottom: 8px;" data-ru="Шохруз" data-tj="Шохруз">Шохруз</h3>
+          <div class="service-price" style="font-size: 20px; margin-bottom: 12px;" data-ru="Опыт: 3 года" data-tj="Таҷриба: 3 сол">Опыт: 3 года</div>
+          <p data-ru="Аккуратный мастер с вниманием к деталям. Идеально для точных контуров и окантовки." data-tj="Устои бодиққат бо диққат ба тафсилот. Барои контурҳои дақиқ ва окантовка беҳтарин аст.">Аккуратный мастер с вниманием к деталям. Идеально для точных контуров и окантовки.</p>
+          <a href="#booking" class="btn btn-secondary" style="margin-top: 16px; width: 100%;" data-ru="Записаться" data-tj="Сабти ном">Записаться</a>
+        </div>
+      </div>
+
+      <!-- Мухаммад -->
+      <div class="service-card reveal" style="padding: 0; overflow: hidden; text-align: center;">
+        <div style="height: 250px; background: url('logo.jpg') center/cover;"></div>
+        <div style="padding: 24px;">
+          <h3 style="font-size: 28px; margin-bottom: 8px;" data-ru="Мухаммад" data-tj="Муҳаммад">Мухаммад</h3>
+          <div class="service-price" style="font-size: 20px; margin-bottom: 12px;" data-ru="Опыт: 2 года" data-tj="Таҷриба: 2 сол">Опыт: 2 года</div>
+          <p data-ru="Внимательный барбер, отлично работает с детскими и классическими стрижками." data-tj="Барбери диққатнок, бо мӯйсароиши кӯдакона ва классикӣ олӣ кор мекунад.">Внимательный барбер, отлично работает с детскими и классическими стрижками.</p>
+          <a href="#booking" class="btn btn-secondary" style="margin-top: 16px; width: 100%;" data-ru="Записаться" data-tj="Сабти ном">Записаться</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ЗАПИСЬ -->
+<section id="booking" class="booking-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag" data-ru="Онлайн-запись" data-tj="Сабти ном онлайн">Онлайн-запись</div>
+      <h2 data-ru="Запишитесь <span>сейчас</span>" data-tj="Ҳоло <span>сабти ном кунед</span>">Запишитесь <span>сейчас</span></h2>
+    </div>
+    <form id="leadForm" class="booking-form reveal">
+      <div class="form-group">
+        <label for="name" data-ru="Ваше имя" data-tj="Номи шумо">Ваше имя</label>
+        <input type="text" id="name" placeholder="Идрис" required>
+      </div>
+      <div class="form-group">
+        <label for="phone" data-ru="Телефон" data-tj="Телефон">Телефон</label>
+        <input type="tel" id="phone" placeholder="+992 __ ___ __ __" required>
+      </div>
+      <div class="form-group">
+        <label for="service" data-ru="Услуга (по желанию)" data-tj="Хизмат (ихтиёрӣ)">Услуга (по желанию)</label>
+        <input type="text" id="service" placeholder="Стрижка + борода">
+      </div>
+      <div class="error-msg" id="error"></div>
+      <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%" data-ru="Отправить в WhatsApp" data-tj="Ба WhatsApp фиристодан">Отправить в WhatsApp</button>
+      <div class="form-note" data-ru="Нажимая кнопку, вы перейдёте в WhatsApp с готовым сообщением." data-tj="Бо пахш кардани тугма ба WhatsApp бо паёми омода мегузаред.">Нажимая кнопку, вы перейдёте в WhatsApp с готовым сообщением.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">NAVOBOD<span>BARBER</span></div>
+        <p data-ru="Премиальный барбершоп в Кольцевом Каленине. Мы делаем не просто стрижки — мы создаём стиль." data-tj="Барбершопи мумтоз дар Каленини Ҳалқавӣ. Мо на танҳо мӯйсароиш мекунем — мо услуб месозем.">Премиальный барбершоп в Кольцевом Каленине. Мы делаем не просто стрижки — мы создаём стиль.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-ru="Контакты" data-tj="Тамос">Контакты</h4>
+        <a href="tel:+992904100412">+992 90 410 04 12</a>
+        <a href="#" data-ru="Кольцевой Каленин, ул. Карамов" data-tj="Каленини Ҳалқавӣ, кӯчаи Карамов">Кольцевой Каленин, ул. Карамов</a>
+        <a href="#" data-ru="Пн–Сб: 08:00–22:00" data-tj="Дш–Шн: 08:00–22:00">Пн–Сб: 08:00–22:00</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-ru="Навигация" data-tj="Навигатсия">Навигация</h4>
+        <a href="#services" data-ru="Услуги" data-tj="Хизматҳо">Услуги</a>
+        <a href="#barbers" data-ru="Барберы" data-tj="Барберҳо">Барберы</a>
+        <a href="#booking" data-ru="Запись" data-tj="Сабти ном">Запись</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Navobod Barber.</span>
+      <span data-ru="Сделано с вниманием к деталям" data-tj="Бо диққат ба тафсилот сохта шудааст">Сделано с вниманием к деталям</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ================= ЯЗЫКИ =================
+let currentLang = 'ru';
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    const text = el.getAttribute(`data-${lang}`);
+    if (text) {
+      if (text.includes('<br>') || text.includes('<span')) el.innerHTML = text;
+      else el.textContent = text;
+    }
+  });
+}
+
+// ================= КУРСОР-СВЕЧЕНИЕ =================
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', (e) => {
+  glow.style.opacity = '1';
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+
+// ================= АНИМАЦИИ ПРИ СКРОЛЛЕ =================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ================= ШАПКА ПРИ СКРОЛЛЕ =================
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  if (window.scrollY > 50) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// ================= ОТПРАВКА В WHATSAPP =================
+document.getElementById('leadForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const service = document.getElementById('service').value.trim();
+  const errorEl = document.getElementById('error');
+
+  if (!name || phone.replace(/\D/g, '').length < 7) {
+    errorEl.textContent = currentLang === 'ru' ? 'Укажите имя и корректный телефон.' : 'Ном ва телефони дурустро ворид кунед.';
+    return;
+  }
+  errorEl.textContent = '';
+  const text = `Здравствуйте! Меня зовут ${name}. Мой номер: ${phone}.${service ? ` Хочу записаться на: ${service}.` : ''} Жду подтверждения!`;
+  const waLink = `https://wa.me/992904100412?text=${encodeURIComponent(text)}`;
+  window.open(waLink, '_blank');
+});
+
+// ================= ПЛАВНЫЙ СКРОЛЛ =================
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
